@@ -1,0 +1,22 @@
+{
+  "name": "lab-equipment-system",
+  "version": "1.0.0",
+  "description": "Laboratory Equipment and Maintenance Management System (CPS6002 system under test)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node src/seed.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}

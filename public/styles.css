@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1f4e79; color: #fff; }
+header h1 { font-size: 1.3rem; margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px 24px; }
+nav { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+nav button.active { background: #1f4e79; color: #fff; }
+form { background: #fff; padding: 16px; border-radius: 6px; margin-bottom: 16px; display: grid; gap: 6px; max-width: 520px; }
+form.inline { max-width: none; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
+label { font-weight: 600; font-size: 0.9rem; }
+input, select, textarea, button { font: inherit; padding: 6px 8px; border: 1px solid #9aa5b1; border-radius: 4px; }
+button { cursor: pointer; background: #e4e9ee; }
+button[type="submit"] { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dde3e9; font-size: 0.9rem; }
+td button, td select { font-size: 0.8rem; padding: 3px 6px; margin-right: 4px; }
+#message { max-width: 1100px; margin: 12px auto 0; padding: 10px 16px; border-radius: 4px; }
+#message.error { background: #fde2e1; color: #8a1c17; border: 1px solid #e5a29f; }
+#message.success { background: #dff3e4; color: #1b5e2b; border: 1px solid #9fd4ac; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; background: #e4e9ee; }
+.badge.available { background: #dff3e4; }
+.badge.booked { background: #dbe9f7; }
+.badge.under_maintenance { background: #fff1cc; }
+.badge.out_of_service, .badge.overdue, .badge.high { background: #fde2e1; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.card { background: #fff; padding: 12px 16px; border-radius: 6px; }
+.card h3 { margin: 0 0 8px; font-size: 1rem; }

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Equipment Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Lab Equipment Manager</h1>
+    <div id="user-bar" hidden>
+      <span data-cy="current-user"></span>
+      <button data-cy="logout" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <div id="message" role="alert" data-cy="message" hidden></div>
+
+  <main>
+    <section id="login-view">
+      <h2>Log in</h2>
+      <form id="login-form" data-cy="login-form">
+        <label for="login-username">Username</label>
+        <input id="login-username" data-cy="login-username" autocomplete="username">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" data-cy="login-password" autocomplete="current-password">
+        <button type="submit" data-cy="login-submit">Log in</button>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <nav>
+        <button data-tab="equipment" data-cy="nav-equipment">Equipment</button>
+        <button data-tab="bookings" data-cy="nav-bookings">Bookings</button>
+        <button data-tab="faults" data-cy="nav-faults">Faults</button>
+        <button data-tab="maintenance" data-cy="nav-maintenance" data-perm="maintenance">Maintenance</button>
+        <button data-tab="reports" data-cy="nav-reports" data-perm="reports">Reports</button>
+      </nav>
+
+      <section id="tab-equipment" class="tab">
+        <h2>Equipment</h2>
+        <form id="search-form" data-cy="search-form" class="inline">
+          <label for="search-query">Search</label>
+          <input id="search-query" data-cy="search-query" placeholder="Name or ID">
+          <label for="search-status">Status</label>
+          <select id="search-status" data-cy="search-status">
+            <option value="">Any</option>
+            <option value="available">Available</option>
+            <option value="booked">Booked</option>
+            <option value="under_maintenance">Under maintenance</option>
+            <option value="out_of_service">Out of service</option>
+          </select>
+          <label for="search-location">Location</label>
+          <input id="search-location" data-cy="search-location">
+          <button type="submit" data-cy="search-submit">Search</button>
+        </form>
+
+        <form id="equipment-form" data-cy="equipment-form" data-perm="admin">
+          <h3 id="equipment-form-title">Add equipment</h3>
+          <input type="hidden" id="equipment-id">
+          <label for="equipment-name">Name</label>
+          <input id="equipment-name" data-cy="equipment-name">
+          <label for="equipment-location">Location</label>
+          <input id="equipment-location" data-cy="equipment-location">
+          <label for="equipment-description">Description</label>
+          <textarea id="equipment-description" data-cy="equipment-description"></textarea>
+          <button type="submit" data-cy="equipment-submit">Save</button>
+          <button type="button" id="equipment-cancel" data-cy="equipment-cancel">Clear</button>
+        </form>
+
+        <table data-cy="equipment-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="equipment-rows"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-bookings" class="tab" hidden>
+        <h2>Bookings</h2>
+        <form id="booking-form" data-cy="booking-form" data-perm="book">
+          <label for="booking-equipment">Equipment ID</label>
+          <input id="booking-equipment" data-cy="booking-equipment" placeholder="EQ-001">
+          <label for="booking-start">Start</label>
+          <input id="booking-start" type="datetime-local" data-cy="booking-start">
+          <label for="booking-end">End</label>
+          <input id="booking-end" type="datetime-local" data-cy="booking-end">
+          <label for="booking-purpose">Purpose</label>
+          <input id="booking-purpose" data-cy="booking-purpose">
+          <button type="submit" data-cy="booking-submit">Book</button>
+        </form>
+        <table data-cy="booking-table">
+          <thead><tr><th>ID</th><th>Equipment</th><th>Start</th><th>End</th><th>User</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="booking-rows"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-faults" class="tab" hidden>
+        <h2>Faults</h2>
+        <form id="fault-form" data-cy="fault-form">
+          <label for="fault-equipment">Equipment ID</label>
+          <input id="fault-equipment" data-cy="fault-equipment" placeholder="EQ-001">
+          <label for="fault-severity">Severity</label>
+          <select id="fault-severity" data-cy="fault-severity">
+            <option value="">Choose...</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <label for="fault-description">Description (10–500 characters)</label>
+          <textarea id="fault-description" data-cy="fault-description"></textarea>
+          <button type="submit" data-cy="fault-submit">Report fault</button>
+        </form>
+        <table data-cy="fault-table">
+          <thead><tr><th>ID</th><th>Equipment</th><th>Severity</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="fault-rows"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-maintenance" class="tab" hidden>
+        <h2>Maintenance</h2>
+        <form id="maintenance-form" data-cy="maintenance-form">
+          <label for="maintenance-equipment">Equipment ID</label>
+          <input id="maintenance-equipment" data-cy="maintenance-equipment" placeholder="EQ-001">
+          <label for="maintenance-task">Task</label>
+          <input id="maintenance-task" data-cy="maintenance-task">
+          <label for="maintenance-date">Scheduled date</label>
+          <input id="maintenance-date" type="date" data-cy="maintenance-date">
+          <label for="maintenance-technician">Technician</label>
+          <select id="maintenance-technician" data-cy="maintenance-technician"></select>
+          <button type="submit" data-cy="maintenance-submit">Schedule</button>
+        </form>
+        <table data-cy="maintenance-table">
+          <thead><tr><th>ID</th><th>Equipment</th><th>Task</th><th>Date</th><th>Technician</th><th>State</th><th>Actions</th></tr></thead>
+          <tbody id="maintenance-rows"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-reports" class="tab" hidden>
+        <h2>Reports</h2>
+        <div id="report-content" data-cy="report-content"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
