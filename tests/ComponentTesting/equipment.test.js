@@ -96,6 +96,13 @@ describe("searchEquipment - equivalence classes", () => {
   test("no match returns an empty list", () => {
     expect(searchEquipment(db, { query: "zzz" }).length).toBe(0);
   });
+
+  test("item with no description is skipped safely when searching descriptions", () => {
+    db.equipment.push({ id: "EQ-011", name: "Fridge", location: "Lab A1", status: "available" });
+    const result = searchEquipment(db, { query: "thermal cycler" });
+    expect(result.length).toBe(1);
+    expect(result[0].id).toBe("EQ-009");
+  });
 });
 
 describe("createEquipment", () => {
