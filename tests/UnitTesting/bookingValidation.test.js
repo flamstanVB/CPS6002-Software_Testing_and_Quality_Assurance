@@ -104,6 +104,10 @@ describe("validateBookingInput - invalid inputs (ECP)", () => {
   test("purpose of 201 characters is rejected", () => {
     expect(() => validateBookingInput(booking({ purpose: "a".repeat(201) }), now)).toThrow("Purpose must be between 0 and 200");
   });
+    
+  test("purpose that is not text is rejected", () => {
+    expect(() => validateBookingInput(booking({ purpose: 123 }), now)).toThrow("Purpose must be text");
+  });
 
   test("no purpose defaults to empty text", () => {
     expect(validateBookingInput(booking(), now).purpose).toBe("");
