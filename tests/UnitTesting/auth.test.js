@@ -1,4 +1,10 @@
-const { authenticate, can, requirePermission, verifyPassword } = require("../../src/auth");
+const {
+  authenticate,
+  can,
+  hashPassword,
+  requirePermission,
+  verifyPassword,
+} = require("../../src/auth");
 const { AuthError, ForbiddenError } = require("../../src/errors");
 const { createHash } = require("node:crypto");
 
@@ -76,24 +82,37 @@ describe("verifyPassword", () => {
 describe("authenticate", () => {
   test("normalises the username and returns the public user fields", () => {
     expect(authenticate([user], " TEST-ACADEMIC ", password)).toEqual({
-      id: 1, username: "test-academic", name: "Test Academic", role: "academic",
+      id: 1,
+      username: "test-academic",
+      name: "Test Academic",
+      role: "academic",
     });
   });
 
-  test.each([["", password], [user.username, ""], [null, password], [user.username, 1]])(
-    "requires a username and password for invalid input %#",
-    (username, candidate) => {
-      expect(() => authenticate([user], username, candidate))
-        .toThrow("Username and password are required");
-    }
-  );
+  test.each([
+    ["", password],
+    [user.username, ""],
+    [null, password],
+    [user.username, 1],
+  ])("requires a username and password for invalid input %#", (username, candidate) => {
+    expect(() => authenticate([user], username, candidate))
+      .toThrow("Username and password are required");
+  });
 
-  test.each([["unknown-user", password], [user.username, "wrong-password"]])(
-    "returns the same error for invalid credentials %#",
-    (username, candidate) => {
-      const login = () => authenticate([user], username, candidate);
-      expect(login).toThrow(AuthError);
-      expect(login).toThrow("Invalid username or password");
-    }
-  );
+  test.each([
+    ["unknown-user", password],
+    [user.username, "wrong-password"],
+  ])("returns the same error for invalid credentials %#", (username, candidate) => {
+    const login = () => authenticate([user], username, candidate);
+    expect(login).toThrow(AuthError);
+    expect(login).toThrow("Invalid username or password");
+  });
+});
+
+describe("hashPassword", () => {
+  test("verifies a password hashed with a generated salt", () => {
+    const storedHash = hashPassword(password);
+
+    expect(verifyPassword(password, storedHash)).toBe(true);
+  });
 });
