@@ -77,4 +77,36 @@ describe("Fault and maintenance journey", () => {
       .find("[data-cy=equipment-status]")
       .should("have.text", "available");
   });
+
+  it("shows a validation error and does not list the rejected fault after reload", () => {
+    const shortDescription = "Bad plug";
+
+    cy.login("academic", "academic123");
+    cy.get("[data-cy=current-user]").should("contain", "(academic)");
+
+    cy.get("[data-cy=nav-faults]").click();
+    cy.get("[data-cy=fault-equipment]").type("EQ-001");
+    cy.get("[data-cy=fault-severity]").select("low");
+    cy.get("[data-cy=fault-description]").type(shortDescription);
+    cy.get("[data-cy=fault-submit]").click();
+
+    cy.get("[data-cy=message]")
+      .should("be.visible")
+      .and("contain", "Description must be between 10 and 500 characters");
+
+    cy.reload();
+    cy.get("[data-cy=current-user]").should("contain", "(academic)");
+    cy.get("[data-cy=nav-faults]").click();
+    cy.get("[data-cy=fault-row]").should("be.visible");
+    cy.get("[data-cy=fault-table]").should("not.contain", shortDescription);
+  });
+
+  it("hides Maintenance and Reports from a signed-in academic", () => {
+    cy.login("academic", "academic123");
+    cy.get("[data-cy=current-user]").should("contain", "(academic)");
+
+    cy.get("[data-cy=nav-faults]").should("be.visible");
+    cy.get("[data-cy=nav-maintenance]").should("not.be.visible");
+    cy.get("[data-cy=nav-reports]").should("not.be.visible");
+  });
 });
