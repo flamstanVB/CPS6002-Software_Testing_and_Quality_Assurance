@@ -11,6 +11,16 @@ module.exports = [
       globals: { ...globals.node, ...globals.jest },
     },
   },
+    {
+    files: ["cypress/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.mocha,
+        cy: "readonly",
+        Cypress: "readonly"
+      }
+    }
+  },
   {
     files: ["public/**/*.js"],
     languageOptions: {
