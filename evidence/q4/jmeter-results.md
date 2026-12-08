@@ -51,7 +51,7 @@ The failed samples at 1000 users were inspected in View Results Tree (Errors onl
 | File | Contents |
 |---|---|
 | `lab-equipment-load-test.jmx` | Load test plan (50 users) |
-| `Lab Equipment - Stress Test.jmx` | Stress test plan (200 / 500 / 1000 users) |
+| `lab-equipment-stress-test.jmx` | Stress test plan (200 / 500 / 1000 users) |
 | `jmeter_smoke_test.png` | 1-user check, all requests passing |
 | `jmeter_load_summary.png`, `jmeter_load_aggregate.png` | Load test results |
 | `jmeter_stress_200.png`, `jmeter_stress_500.png`, `jmeter_stress_1000.png` | Stress test results |
