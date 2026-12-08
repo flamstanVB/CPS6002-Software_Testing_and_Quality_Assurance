@@ -1,0 +1,5 @@
+Label,# Samples,Average,Min,Max,Std. Dev.,Error %,Throughput,Received KB/sec,Sent KB/sec,Avg. Bytes
+POST login,250,2,1,11,1.51,0.000%,25.41942,8.29,7.68,334.1
+GET equipment,250,2,1,6,0.64,0.000%,25.43235,37.48,6.59,1509.0
+GET bookings,250,2,1,5,0.47,0.000%,25.44270,17.29,6.57,696.0
+TOTAL,750,2,1,11,1.02,0.000%,76.21177,62.99,20.82,846.4
