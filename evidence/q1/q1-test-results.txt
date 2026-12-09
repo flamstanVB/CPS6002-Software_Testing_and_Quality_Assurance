@@ -1,0 +1,196 @@
+
+> lab-equipment-system@1.0.0 test
+> jest
+
+PASS tests/IntegrationTesting/recovery.test.js
+  ● Console
+
+    console.error
+      SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)
+          at JSON.parse (<anonymous>)
+          at Object.parse [as load] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\src\store.js:24:21)
+          at load (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\server.js:34:24)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\route.js:149:13)
+          at Route.dispatch (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\route.js:119:3)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:284:15
+          at Function.process_params (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:346:12)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:280:10)
+          at SendStream.error (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\serve-static\index.js:121:7)
+          at SendStream.emit (node:events:518:28)
+          at SendStream.error (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:270:17)
+          at SendStream.onStatError (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:417:12)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:730:16)
+          at onstat (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:719:14)
+          at FSReqCallback.oncomplete (node:fs:198:21)
+
+    [0m [90m 110 |[39m       [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m"Invalid JSON"[39m })[33m;[39m
+     [90m 111 |[39m     }
+    [31m[1m>[22m[39m[90m 112 |[39m     console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 113 |[39m     res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m [32m"Something went wrong"[39m })[33m;[39m
+     [90m 114 |[39m   })[33m;[39m
+     [90m 115 |[39m[0m
+
+      at error (server.js:112:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (server.js:41:7)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at next (node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at SendStream.error (node_modules/serve-static/index.js:121:7)
+      at SendStream.error (node_modules/send/index.js:270:17)
+      at SendStream.onStatError (node_modules/send/index.js:417:12)
+      at next (node_modules/send/index.js:730:16)
+      at onstat (node_modules/send/index.js:719:14)
+
+    console.error
+      SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)
+          at JSON.parse (<anonymous>)
+          at Object.parse [as load] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\src\store.js:24:21)
+          at load (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\server.js:34:24)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\route.js:149:13)
+          at Route.dispatch (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\route.js:119:3)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:284:15
+          at Function.process_params (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:346:12)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:280:10)
+          at SendStream.error (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\serve-static\index.js:121:7)
+          at SendStream.emit (node:events:518:28)
+          at SendStream.error (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:270:17)
+          at SendStream.onStatError (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:417:12)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:730:16)
+          at onstat (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\send\index.js:719:14)
+          at FSReqCallback.oncomplete (node:fs:198:21)
+
+    [0m [90m 110 |[39m       [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m"Invalid JSON"[39m })[33m;[39m
+     [90m 111 |[39m     }
+    [31m[1m>[22m[39m[90m 112 |[39m     console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 113 |[39m     res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m [32m"Something went wrong"[39m })[33m;[39m
+     [90m 114 |[39m   })[33m;[39m
+     [90m 115 |[39m[0m
+
+      at error (server.js:112:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (server.js:41:7)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at next (node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at SendStream.error (node_modules/serve-static/index.js:121:7)
+      at SendStream.error (node_modules/send/index.js:270:17)
+      at SendStream.onStatError (node_modules/send/index.js:417:12)
+      at next (node_modules/send/index.js:730:16)
+      at onstat (node_modules/send/index.js:719:14)
+
+    console.error
+      SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)
+          at JSON.parse (<anonymous>)
+          at Object.parse [as load] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\src\store.js:24:21)
+          at load (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\server.js:34:24)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\route.js:149:13)
+          at Route.dispatch (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\route.js:119:3)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:284:15
+          at Function.process_params (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:346:12)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:280:10)
+          at serveStatic (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\serve-static\index.js:75:16)
+          at Layer.handle [as handle_request] (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\layer.js:95:5)
+          at trim_prefix (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:328:13)
+          at C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:286:9
+          at Function.process_params (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:346:12)
+          at next (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express\lib\router\index.js:280:10)
+          at Immediate._onImmediate (C:\Users\User\OneDrive - St Marys University\CPS6002-Software_Testing_and_Quality_Assurance\node_modules\express-session\index.js:521:7)
+          at processImmediate (node:internal/timers:493:21)
+
+    [0m [90m 110 |[39m       [36mreturn[39m res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m [32m"Invalid JSON"[39m })[33m;[39m
+     [90m 111 |[39m     }
+    [31m[1m>[22m[39m[90m 112 |[39m     console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 113 |[39m     res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m [32m"Something went wrong"[39m })[33m;[39m
+     [90m 114 |[39m   })[33m;[39m
+     [90m 115 |[39m[0m
+
+      at error (server.js:112:13)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:67:12)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at next (server.js:41:7)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at next (node_modules/express/lib/router/route.js:149:13)
+      at Route.dispatch (node_modules/express/lib/router/route.js:119:3)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at node_modules/express/lib/router/index.js:284:15
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at serveStatic (node_modules/serve-static/index.js:75:16)
+      at Layer.handle [as handle_request] (node_modules/express/lib/router/layer.js:95:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:328:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at Function.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express-session/index.js:521:7)
+
+PASS tests/ComponentTesting/store.reliability.test.js
+PASS tests/IntegrationTesting/smoke.test.js
+PASS tests/IntegrationTesting/bookings.integration.test.js
+PASS tests/IntegrationTesting/equipment.integration.test.js
+PASS tests/IntegrationTesting/maintenance.integration.test.js
+PASS tests/IntegrationTesting/auth.integration.test.js
+PASS tests/IntegrationTesting/reports.integration.test.js
+PASS tests/IntegrationTesting/security.test.js
+PASS tests/IntegrationTesting/faults.integration.test.js
+PASS tests/ComponentTesting/faults.test.js
+PASS tests/ComponentTesting/maintenance.test.js
+PASS tests/UnitTesting/bookingValidation.test.js
+PASS tests/ComponentTesting/bookings.test.js
+PASS tests/ComponentTesting/equipment.test.js
+PASS tests/UnitTesting/inputValidation.test.js
+PASS tests/UnitTesting/auth.test.js
+PASS tests/UnitTesting/status.test.js
+PASS tests/ComponentTesting/reports.test.js
+
+Test Suites: 19 passed, 19 total
+Tests:       337 passed, 337 total
+Snapshots:   0 total
+Time:        11.428 s
+Ran all test suites.
