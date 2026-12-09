@@ -1,0 +1,9 @@
+
+> lab-equipment-system@1.0.0 test:bdd
+> cucumber-js
+
+................................................
+
+6 scenarios (6 passed)
+48 steps (48 passed)
+0m 0.125s (0m 0.109s executing your code)
