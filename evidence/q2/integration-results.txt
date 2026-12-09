@@ -1,0 +1,112 @@
+
+> lab-equipment-system@1.0.0 test
+> jest --runInBand --verbose --runTestsByPath tests/IntegrationTesting/smoke.test.js tests/IntegrationTesting/auth.integration.test.js tests/IntegrationTesting/equipment.integration.test.js tests/IntegrationTesting/bookings.integration.test.js tests/IntegrationTesting/faults.integration.test.js tests/IntegrationTesting/maintenance.integration.test.js tests/IntegrationTesting/reports.integration.test.js
+
+PASS tests/IntegrationTesting/auth.integration.test.js
+  Login input partitions
+    √ valid credentials return the technician's public details (39 ms)
+    √ accepts a username in a different case (7 ms)
+    √ a wrong password and an unknown username return the same error (11 ms)
+    √ rejects an empty username (4 ms)
+    √ rejects an empty password (4 ms)
+    √ rejects malformed JSON (5 ms)
+  Session lifecycle
+    √ the same client can access its profile between login and logout (15 ms)
+    √ signing in one client leaves a separate client signed out (10 ms)
+  Role permissions on protected routes
+    √ admin can view the reports summary (7 ms)
+    √ technician can view the reports summary (6 ms)
+    √ academic cannot view the reports summary (6 ms)
+    √ admin can view maintenance tasks (7 ms)
+    √ technician can view maintenance tasks (6 ms)
+    √ academic cannot view maintenance tasks (5 ms)
+    √ a denied maintenance request leaves the saved tasks unchanged (7 ms)
+
+PASS tests/IntegrationTesting/bookings.integration.test.js
+  Bookings API - authentication and permissions
+    √ not logged in cannot create a booking (401) (8 ms)
+    √ academic creates a booking (201) and it is saved to the database (11 ms)
+    √ technician cannot create a booking (403) and nothing is saved (6 ms)
+    √ academic only sees their own bookings (7 ms)
+    √ admin sees all bookings (7 ms)
+  Bookings API - business rules through the API
+    √ double booking by a different user returns 409 and only one is saved (11 ms)
+    √ booking in the past (fixed clock) returns 400 (6 ms)
+    √ booking unknown equipment returns 404 (6 ms)
+  Bookings API - integration with equipment status
+    √ after a technician sets equipment under maintenance, an academic cannot book it (409) (11 ms)
+    √ an admin cannot delete equipment that has just been booked (409) (11 ms)
+  Bookings API - cancelling
+    √ academic cancels their own booking and the change is saved (9 ms)
+    √ academic cannot cancel another user's booking (403) and it stays active (7 ms)
+    √ admin can cancel another user's booking (6 ms)
+    √ a cancelled slot can be booked again by someone else (15 ms)
+    √ cancelling an unknown booking returns 404 (6 ms)
+
+PASS tests/IntegrationTesting/equipment.integration.test.js
+  Equipment API - authentication
+    √ not logged in cannot list equipment (401) (5 ms)
+  Equipment API - role permissions (decision table)
+    √ academic can view equipment (200) (12 ms)
+    √ academic cannot create equipment (403) (6 ms)
+    √ technician cannot delete equipment (403) (6 ms)
+    √ technician can change equipment status (200) (6 ms)
+    √ academic cannot change equipment status (403) (6 ms)
+  Equipment API - create, read, update, delete with persistence
+    √ admin creates equipment (201) and it is saved to the database (11 ms)
+    √ admin updates equipment and the change is saved (10 ms)
+    √ admin deletes equipment and it is removed from the database (8 ms)
+    √ status change is saved (8 ms)
+  Equipment API - validation and error handling
+    √ invalid name returns 400 with an error message (6 ms)
+    √ duplicate equipment returns 409 (6 ms)
+    √ unknown equipment ID returns 404 (7 ms)
+    √ blocked status change returns 400 and status is unchanged (7 ms)
+    √ deleting equipment with an active booking returns 409 (7 ms)
+    √ invalid JSON body returns 400 (7 ms)
+    √ unknown endpoint returns 404 (8 ms)
+
+PASS tests/IntegrationTesting/reports.integration.test.js
+  Reports API - access
+    √ not logged in cannot view reports (401) (5 ms)
+    √ academic cannot view reports (403) (11 ms)
+    √ admin gets the correct summary for the seeded data (6 ms)
+  Reports API - summary reflects changes made through other routes
+    √ creating equipment increases the total and availability (9 ms)
+    √ a status change moves equipment between status counts (9 ms)
+    √ a high-severity fault report shows in open faults and takes equipment out of service (10 ms)
+    √ resolving a fault removes it from open faults (8 ms)
+    √ a new booking increases active bookings and cancelling it decreases them (16 ms)
+    √ completing the overdue maintenance task clears the overdue count (11 ms)
+
+PASS tests/IntegrationTesting/maintenance.integration.test.js
+  Scheduling maintenance
+    √ a technician can schedule a task and the task is saved (15 ms)
+    √ an academic account cannot be assigned as the technician (7 ms)
+  Overdue maintenance boundary
+    √ a task due one millisecond before the current time is overdue (10 ms)
+    √ a task due exactly at the current time is excluded from the overdue list (10 ms)
+  Completing maintenance
+    √ completing an overdue task returns equipment to service and clears the overdue entry (17 ms)
+    √ a completed task cannot be completed again (13 ms)
+
+PASS tests/IntegrationTesting/faults.integration.test.js
+  Reporting faults
+    √ an academic can report a high-severity fault and take equipment out of service (18 ms)
+    √ rejects a 9-character description without saving a fault or changing equipment status (8 ms)
+    √ accepts a description at the 10-character minimum (9 ms)
+  Resolving and filtering faults
+    √ a technician can resolve an academic's fault and find it in the resolved list (21 ms)
+    √ an academic cannot resolve a fault and the saved fault stays open (9 ms)
+
+PASS tests/IntegrationTesting/smoke.test.js
+  Q2 setup smoke test
+    √ not logged in returns 401 (5 ms)
+    √ logged in admin can list equipment (11 ms)
+    √ created equipment is saved to the database file (7 ms)
+
+Test Suites: 7 passed, 7 total
+Tests:       70 passed, 70 total
+Snapshots:   0 total
+Time:        1.671 s, estimated 2 s
+Ran all test suites within paths "tests/IntegrationTesting/smoke.test.js", "tests/IntegrationTesting/auth.integration.test.js", "tests/IntegrationTesting/equipment.integration.test.js", "tests/IntegrationTesting/bookings.integration.test.js", "tests/IntegrationTesting/faults.integration.test.js", "tests/IntegrationTesting/maintenance.integration.test.js", "tests/IntegrationTesting/reports.integration.test.js".
