@@ -1,0 +1,9 @@
+PASS tests/ComponentTesting/equipment.test.js
+PASS tests/ComponentTesting/bookings.test.js
+PASS tests/UnitTesting/bookingValidation.test.js
+PASS tests/UnitTesting/status.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       122 passed, 122 total
+Snapshots:   0 total
+Time:        1.236 s

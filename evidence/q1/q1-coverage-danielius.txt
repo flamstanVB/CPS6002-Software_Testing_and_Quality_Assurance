@@ -1,0 +1,19 @@
+PASS tests/ComponentTesting/equipment.test.js
+PASS tests/ComponentTesting/bookings.test.js
+PASS tests/UnitTesting/bookingValidation.test.js
+PASS tests/UnitTesting/status.test.js
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |   88.57 |    82.19 |    92.1 |   88.16 |                   
+ bookings.js   |     100 |     93.1 |     100 |     100 | 27,55             
+ equipment.js  |     100 |    96.96 |     100 |     100 | 63                
+ status.js     |     100 |      100 |     100 |     100 |                   
+ validation.js |   71.83 |    68.05 |    62.5 |   71.83 | 21,52,104-135     
+---------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 4 passed, 4 total
+Tests:       122 passed, 122 total
+Snapshots:   0 total
+Time:        2.94 s
+Ran all test suites matching /status|bookingValidation|tests\\ComponentTesting\\bookings|tests\\ComponentTesting\\equipment/i.
