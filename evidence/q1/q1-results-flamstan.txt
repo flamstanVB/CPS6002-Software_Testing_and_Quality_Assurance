@@ -1,0 +1,10 @@
+PASS tests/ComponentTesting/faults.test.js
+PASS tests/ComponentTesting/maintenance.test.js
+PASS tests/UnitTesting/auth.test.js
+PASS tests/UnitTesting/inputValidation.test.js
+PASS tests/ComponentTesting/reports.test.js
+
+Test Suites: 5 passed, 5 total
+Tests:       124 passed, 124 total
+Snapshots:   0 total
+Time:        1.554 s
