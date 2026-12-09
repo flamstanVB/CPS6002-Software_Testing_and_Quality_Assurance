@@ -24,7 +24,7 @@ Test locations:
 | R8 | Data loss or corruption of `db.json` on crash or bad write | 2 | 3 | 6 | Atomic write and corrupt-file handling (`ComponentTesting/store.reliability.test.js`); restart recovery (`IntegrationTesting/recovery.test.js`) | Q4 | Mitigated |
 | R9 | Incorrect reports (counts, availability %, open faults) | 2 | 2 | 4 | Component tests (`ComponentTesting/reports.test.js`); API tests (`IntegrationTesting/reports.integration.test.js`) | Q1, Q2 | Mitigated |
 | R10 | Slow or failing responses under load | 2 | 2 | 4 | JMeter load (50 users) and stress (200/500/1000 users) tests (`evidence/q4/`) | Q4 | Partially mitigated (see residual risks) |
-| R11 | Vulnerable third-party dependencies | 2 | 2 | 4 | `npm audit` (`evidence/q4/npm-audit.txt`, `evidence/q4/security-findings.md`) | Q4 | Accepted (dev only) |
+| R11 | Vulnerable third-party dependencies | 2 | 2 | 4 | `npm audit` (`evidence/q4/npm-audit.txt`, `evidence/q4/security-findings.md`); critical `cross-spawn` finding fixed by dependency update | Q4 | Mitigated (18 moderate, dev only) |
 | R12 | UI not accessible (contrast, labels, keyboard focus) | 2 | 2 | 4 | cypress-axe checks (`cypress/e2e/a11y-smoke.cy.js`, `cypress/e2e/a11y-smoke-2.cy.js`); exploratory sessions; focus issues #32, #33 raised | Q3 | Partially mitigated |
 | R13 | UI shows forms/controls to the wrong role | 2 | 2 | 4 | Cypress role checks; defect #21 found and fixed (PR #25) | Q3 | Mitigated |
 | R14 | Accidental destructive actions (delete without confirmation) | 2 | 2 | 4 | Exploratory testing; issue #28 raised | Q3 | Open (logged) |
@@ -45,6 +45,6 @@ Test locations:
 
 ## Residual risks
 - **R10 Performance:** the system handled 500 concurrent users with 0% errors (avg 37 ms), but at 1000 users the average response time was 522 ms and 74% of requests exceeded the 500 ms target. All requests still returned 200 OK, so it degrades gracefully, but the capacity limit lies between 500 and 1000 users. The JSON file store is the likely bottleneck; a database would be needed for larger deployments.
-- **R11 Dependencies:** `npm audit` reported 19 vulnerabilities (1 critical in `cross-spawn`), all in development tooling. `npm audit --omit=dev` reports 0, so production is unaffected.
+- **R11 Dependencies:** the initial `npm audit` reported 19 vulnerabilities, including 1 critical in `cross-spawn`. Updating `cross-spawn` cleared the critical finding; the follow-up audit reports 18 moderate findings, all in development tooling, and `npm audit --omit=dev` reports 0, so production is unaffected.
 - **R12 / R14 Usability:** issues found in exploratory testing were logged but not fixed in this iteration: #28 delete has no confirmation or undo, #29 equipment ID must be typed from memory, #30 actions column cut off on narrow screens, #32 focus hard to see on the Report fault button, #33 focus unclear after marking maintenance complete. These are prioritised for the next iteration.
 - **Default time parameters:** `now = new Date()` defaults are not covered by tests because tests deliberately use a fixed clock.
